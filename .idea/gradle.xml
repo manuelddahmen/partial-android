@@ -12,6 +12,7 @@
             <option value="$PROJECT_DIR$/partialandroid" />
           </set>
         </option>
+        <option name="myGradleHome" value="D:\gradle-9.7.1" />
       </GradleProjectSettings>
     </option>
   </component>

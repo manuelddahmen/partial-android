@@ -8,7 +8,7 @@
  *     prior written permission from the developers.
  * 3. You may not reverse engineer, decompile, or disassemble this app.
  *
- * Copyright 2026-2026 Empty3 Benelux Trademark.
+ * Copyright 2026-2027 Empty3 Benelux Trademark.
  */
 
 import java.util.Properties
@@ -36,7 +36,7 @@ val propertiesReleaseConfig = Properties().apply {
     }
 }
 
-val defaultVersion = "0.0.20"
+val defaultVersion = "0.0.22"
 val buildVersion = findProperty("version")?.toString().let {
     if (it.isNullOrEmpty() || it == "unspecified") defaultVersion else it
 }
@@ -47,6 +47,7 @@ version = buildVersion
 android {
     namespace = "one.empty3.libs"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         minSdk = 24
@@ -133,7 +134,7 @@ configurations.configureEach {
     exclude(group = "com.formdev", module = "flatlaf")
     exclude(group = "xpp3", module = "xpp3")
     exclude(group = "one.empty3.libs", module = "partial-desktop")
-//    exclude(group = "one.empty3.libs", module = "partial-android")
+    exclude(group = "one.empty3.libs", module = "partial-android")
     exclude(group = "com.google.api.grpc", module = "proto-google-common-protos")
     exclude(module = "protobuf-java")
     exclude(group = "org.springframework", module = "spring-jcl")
@@ -155,15 +156,17 @@ configurations.configureEach {
 }
 
 dependencies {
-    constraints {
+/*    constraints {
         implementation("io.netty:netty-codec-http:4.2.17.Final")
         implementation("com.fasterxml.jackson.core:jackson-core:2.21.4")
         implementation("io.grpc:grpc-netty-shaded:1.75.0")
         implementation("com.google.protobuf:protobuf-java:4.28.2")
         implementation("com.google.android.gms:play-services-basement:18.12.0")
     }
-    implementation(libs.androidx.multidex)
+*/
 
+    implementation(libs.androidx.multidex)
+/*
     implementation("one.empty3:empty3-library-mp:2026.11.5") {
         exclude(group = "one.empty3.libs", module = "partial-desktop")
         exclude(group = "com.fasterxml.jackson.core", module = "jackson-core")
@@ -227,14 +230,14 @@ dependencies {
         exclude(group = "org.bytedeco", module = "librealsense2-platform")
         exclude(group = "org.bytedeco", module = "leptonica")
     }
-
+*/
     implementation(libs.commons.mp) {
-        exclude(group = "io.grpc")
+    //    exclude(group = "io.grpc")
     }
+    implementation(libs.empty3.library.mp)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.test.rules)
-
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.espresso.core)
